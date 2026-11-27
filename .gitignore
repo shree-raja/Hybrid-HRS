@@ -1,0 +1,13 @@
+build/
+third_party/
+screen_out/
+traces/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.nav
+*.out
+*.toc
+*.snm
+*.vrb
