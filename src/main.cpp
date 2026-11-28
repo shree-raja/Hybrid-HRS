@@ -519,7 +519,6 @@ int main(int argc, char** argv) {
   }
   if (policy == "hrs" && !paper_set) window.paper_label = true;
   if (policy == "hrs" && !threshold_set) window.threshold = 0.15;
-  if (policy == "hrs" && !score_hits_set) window.score_hits = false;
 
   try {
     if (stats_only) {

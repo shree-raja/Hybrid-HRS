@@ -64,9 +64,7 @@ struct WindowConfig {
   int process_threads = 1;
   bool size_weight = false;
   bool cap_features = false;
-  // Score every request, including hits. HR-Cache needs this to move an
-  // object between rings. HRS does not: a hit only needs the last miss
-  // score, and the queue path is still SIEVE's visited bit. Off for HRS.
+  // Score every request, including hits. Default HRS leaves this on.
   bool score_hits = true;
 };
 

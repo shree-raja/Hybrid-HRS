@@ -569,9 +569,6 @@ Decision Learner::observe(int64_t id, double time, int64_t size, int64_t pass_un
   decision.reuse = meta.features[kFeatures - 1];
   if (ready_) {
     double p = meta.last_score;
-    // Hits keep SIEVE's bit flip. Re-scoring them does not change admission
-    // and is the bulk of HRS CPU. A resident that has never been scored
-    // (warmup insert, then the first model appears) is scored once.
     if (cfg_.score_hits || !resident || !meta.has_score) {
       p = predict(meta.features);
       meta.last_score = p;

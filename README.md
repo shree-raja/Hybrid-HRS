@@ -2,7 +2,7 @@
 
 A cache eviction policy: one SIEVE queue guided by one hazard-rate classifier.
 
-On each request the 32-feature vector is updated and the request is appended to the labeling window. A **hit** does not move the object and does not call LightGBM; it keeps one survival pass, or two if the last miss score is at least 0.15. A **miss** is scored once. If the score is below 0.15 the object is refused (no insert, no eviction). Otherwise it is inserted at the head with zero passes. The hand walks from the tail toward the head and evicts the first object with no remaining pass.
+On each request the 32-feature vector is updated and the request is appended to the labeling window. LightGBM scores **every request** once a model exists. A **hit** does not move the object; it keeps one survival pass, or two if the score is at least 0.15. A **miss** scored below 0.15 is refused (no insert, no eviction). Otherwise it is inserted at the head with zero passes. The hand walks from the tail toward the head and evicts the first object with no remaining pass.
 
 When unique bytes in the window reach `clamp(3 × last_hand_sweep, 1C, 8C)`, the window is labelled with a kernel-smoothed Nelson–Aalen hazard (paper look-back) and LightGBM is retrained. Until the first model exists, every miss that fits is admitted (plain SIEVE).
 
@@ -34,7 +34,7 @@ Text traces are `timestamp id size` per line. Binary traces are libCacheSim `ora
 # inspect a file
 ./build/hrs_sim --stats --trace TRACE --format text
 
-# HRS (defaults: adaptive window, threshold 0.15, miss-only scoring, official sample)
+# HRS (defaults: adaptive window, threshold 0.15, score every request, official sample)
 ./build/hrs_sim --trace TRACE --format text --policy hrs --cache-bytes BYTES \
   --seed 1 --official-sample 1 --process-threads 4
 
@@ -56,7 +56,7 @@ HRS defaults if you pass `--policy hrs` and do not override them:
 | `--sticks` | 1 |
 | `--admit` | reject |
 | `--threshold` | 0.15 |
-| `--score-hits` | 0 |
+| `--score-hits` | 1 |
 | `--window` | adaptive |
 | `--paper-label` | 1 |
 

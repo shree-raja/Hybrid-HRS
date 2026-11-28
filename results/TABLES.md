@@ -64,12 +64,12 @@ SIEVE is best at every size. HRS is second.
 
 ## Cost
 
-Wikipedia 2019 text, 9.8M requests, 3.04 GiB. Four process threads. HRS scores misses only. OpenMP is the tree fit, not the eviction rule.
+Wikipedia 2019 text, 9.8M requests, 3.04 GiB. HRS scores every request.
 
-| Policy | Wall | Train | Predict | vs SIEVE | vs HR |
-|---|---|---|---|---|---|
-| SIEVE | 12.6 s | — | — | 1.0× | — |
-| HR | 96.7 s | 29.4 s | 37.0 s | 7.7× | 1.00× |
-| HRS | 102.7 s | 49.8 s | 17.6 s | 8.2× | 1.06× |
+| Policy | Wall | Train | Predict | vs SIEVE |
+|---|---|---|---|---|
+| SIEVE | 11.2 s | — | — | 1.0× |
+| HR | 172.4 s | 41.9 s | 93.9 s | 15.4× |
+| HRS | 214.2 s | 81.6 s | 98.5 s | 19.1× |
 
-HRS cannot beat SIEVE on CPU. A SIEVE hit is one bit.
+HRS cannot beat SIEVE on CPU. A SIEVE hit is one bit. HRS calls LightGBM on hits and misses.
